@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HireTrack</title>
+<style>:root{color-scheme:light dark}body{font:15px/1.45 system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:12px}nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #8884;padding-bottom:8px}nav form{margin-left:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px;border-bottom:1px solid #8884;vertical-align:top}.wrap{overflow-x:auto}.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.msg{padding:8px 10px;margin:6px 0;border-radius:8px;background:#8881}.msg.u{text-align:right}.card{border:1px solid #8886;border-radius:8px;padding:8px;margin:6px 0;text-align:left}.chip{background:#8882;border-radius:9px;padding:1px 7px;margin:1px;font-size:12px;display:inline-block}.bad{color:#c0392b}textarea{width:100%;box-sizing:border-box}</style></head><body>
+<nav><b>HireTrack</b><a href="/">Candidates</a><a href="{% url 'jobs' %}">Jobs</a>{% if can_add %}<a href="{% url 'import' %}">Import &amp; clean</a>{% endif %}<a href="{% url 'assistant' %}">Assistant</a>
+{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<small>{{ user.username }} · {{ role }}</small> <button>Log out</button></form>{% endif %}</nav>
+{% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</body></html>

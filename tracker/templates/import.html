@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}<h3>Load a messy CSV</h3>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<textarea name="csv" rows="6" placeholder="Paste CSV here, or choose a file"></textarea><div class="row"><input type="file" name="file" accept=".csv"><button name="preview" value="1">Clean &amp; preview</button></div></form>
+{% if rows %}<p>{{ rows|length }} rows · {{ n_blocked }} blocked. Untick anything you don’t want; nothing is saved until you import.</p>
+<form method="post">{% csrf_token %}<div class="wrap"><table><tr><th></th><th>Original</th><th>Cleaned</th><th>What changed</th></tr>
+{% for r in rows %}<tr><td><input type="checkbox" name="pick" value="{{ r.i }}" {% if not r.blocked %}checked{% else %}disabled{% endif %}></td><td><small>{{ r.orig }}</small></td>
+<td>{{ r.name|default:"—" }}<br><small>{{ r.email }} · {{ r.phone|default:"no phone" }} · {{ r.role }} · {{ r.stage }} · notice {{ r.notice|default_if_none:"?" }}</small></td>
+<td>{% for b in r.blocked %}<span class="chip bad">{{ b }}</span>{% endfor %}{% for i in r.issues %}<span class="chip">{{ i }}</span>{% endfor %}</td></tr>{% endfor %}</table></div><button>Import selected</button></form>{% endif %}{% endblock %}

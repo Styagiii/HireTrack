@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}{% if can_add %}<form method="post" class="row">{% csrf_token %}<input name="title" placeholder="Job title"><input name="openings" type="number" min="1" value="1"><button>Add job</button></form>{% endif %}
+<table><tr><th>Job</th><th>Openings</th><th>Candidates</th></tr>{% for j in jobs %}<tr><td>{{ j.title }}</td><td>{{ j.openings }}</td><td><a href="/?job={{ j.id }}">{{ j.n }}</a></td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block body %}
+<form method="get" class="row"><input name="q" value="{{ q }}" placeholder="Search name, email, notes"><select name="stage"><option value="">All stages</option>{% for s in stages %}<option {% if s == stage %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<select name="job"><option value="">All roles</option>{% for j in jobs %}<option value="{{ j.id }}" {% if j.id|stringformat:"s" == job %}selected{% endif %}>{{ j }}</option>{% endfor %}</select><button>Filter</button>{% if can_add %}<a href="{% url 'c_new' %}">+ Candidate</a>{% endif %}</form>
+<div class="wrap"><table><tr><th>Name</th><th>Role</th><th>Stage</th><th>Notice (d)</th><th>Notes</th><th></th></tr>
+{% for c in cands %}<tr><td><b>{{ c.name }}</b><br><small>{{ c.email }} · {{ c.phone }}</small></td><td>{{ c.job|default:"—" }}</td>
+<td><form method="post" action="{% url 'c_stage' c.pk %}">{% csrf_token %}<select name="stage" onchange="this.form.submit()" {% if not can_stage %}disabled{% endif %}>{% for s in stages %}<option {% if s == c.stage %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td>
+<td>{{ c.notice_days|default_if_none:"?" }}</td><td>{{ c.notes }}</td>
+<td>{% if can_edit %}<a href="{% url 'c_edit' c.pk %}">Edit</a> <form method="post" action="{% url 'c_del' c.pk %}" style="display:inline" onsubmit="return confirm('Delete {{ c.name|escapejs }}?')">{% csrf_token %}<button>✕</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No candidates match.</td></tr>{% endfor %}</table></div>{% endblock %}

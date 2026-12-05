@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<h3>Log in</h3><form method="post">{% csrf_token %}{{ form.as_p }}<button>Log in</button></form><p><small>Demo users after <code>seed_demo</code>: recruiter, manager, viewer (password demo1234).</small></p>{% endblock %}

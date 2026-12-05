@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}
+<h3>Policy document</h3><p>{% if policy %}Using <b>{{ policy.name }}</b>.{% else %}None uploaded.{% endif %}</p>
+{% if can_edit %}<form method="post" enctype="multipart/form-data" class="row">{% csrf_token %}<input type="file" name="file" accept=".txt,.md"><button>Upload policy</button></form>{% endif %}
+<h3>Assistant</h3>{% for m in items %}<div class="msg {% if m.u %}u{% endif %}">{{ m.text|linebreaksbr }}{% if m.src %}<br><small>Sources: {{ m.src }}</small>{% endif %}
+{% if m.p %}<div class="card"><b>Proposed change</b><br>{{ m.p.label }}<br><small>{{ m.p.before }} → <b>{{ m.p.value }}</b></small><br>
+{% if m.p.status == 'pending' %}<form method="post" action="{% url 'decide' m.p.pk 'approve' %}" style="display:inline">{% csrf_token %}<button>Approve</button></form> <form method="post" action="{% url 'decide' m.p.pk 'cancel' %}" style="display:inline">{% csrf_token %}<button>Cancel</button></form>{% else %}<i>{{ m.p.status }}</i>{% endif %}</div>{% endif %}</div>{% endfor %}
+<form method="post" class="row">{% csrf_token %}<input name="q" style="flex:1" placeholder="Who can join soon? / Move Neha Gupta to Screen / What is the notice policy?" autofocus><button>Send</button></form>
+<h3>Change log</h3>{% for a in audit %}<div><small>{{ a.created|date:"d M H:i" }} · {{ a.user }} · {{ a.via }}</small> {{ a.msg }}</div>{% empty %}<small>No changes yet.</small>{% endfor %}{% endblock %}
