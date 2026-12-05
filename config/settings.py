@@ -18,3 +18,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 USE_TZ = True
+
+import os
+if os.environ.get('HIRETRACK_PROD'):
+    DEBUG = False
+    SECRET_KEY = os.environ['SECRET_KEY']
+    ALLOWED_HOSTS = [os.environ['HOST']]
+    CSRF_TRUSTED_ORIGINS = ['https://' + os.environ['HOST']]
